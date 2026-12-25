@@ -1,0 +1,22 @@
+{
+  "name": "korean-patch",
+  "version": "1.0.0",
+  "description": "대본, 자막, SNS 글, 화면 문구를 처음부터 사람이 말하는 한국어로 쓰고, 이미 쓴 글은 뜻과 말맛을 지키며 고칩니다.",
+  "author": {
+    "name": "UCHAL",
+    "url": "https://github.com/woocheol33"
+  },
+  "homepage": "https://github.com/woocheol33/korean-patch",
+  "repository": "https://github.com/woocheol33/korean-patch",
+  "license": "MIT",
+  "keywords": [
+    "korean",
+    "한국어",
+    "대본",
+    "자막",
+    "카드뉴스",
+    "ux-writing",
+    "i18n",
+    "output-style"
+  ]
+}

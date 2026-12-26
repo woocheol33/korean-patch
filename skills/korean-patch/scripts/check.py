@@ -231,6 +231,10 @@ def compare_subtitle(new, old):
     return broken, changed
 
 
+def has_cue(raw):
+    return any("-->" in r for r in raw.split("\n"))
+
+
 def compare_text(new, old):
     """줄글에서 바뀐 줄을 짝지어 돌려준다."""
     import difflib
@@ -245,7 +249,9 @@ def compare_text(new, old):
 
 
 def flat(node, path=()):
-    if isinstance(node, dict):
+    if isinstance(node, (dict, list)) and not node and path:
+        yield path, node  # 빈 묶음도 사라지면 알린다
+    elif isinstance(node, dict):
         for k, v in node.items():
             yield from flat(v, path + (str(k),))
     elif isinstance(node, list):
@@ -343,6 +349,9 @@ def load(path):
 
 
 def main(argv):
+    for s in (sys.stdout, sys.stderr):  # 윈도우처럼 UTF-8이 아닌 창에서도 죽지 않게 한다
+        if hasattr(s, "reconfigure"):
+            s.reconfigure(encoding="utf-8", errors="replace")
     if any(a in ("-h", "--help", "--도움말") for a in argv) or not argv:
         print(__doc__.strip())
         return 0 if argv else 2
@@ -363,15 +372,29 @@ def main(argv):
         else:
             files.append(a)
         i += 1
+    if not files:
+        print("볼 파일을 적어 주세요.")
+        return 2
     if old and len(files) != 1:
         print("--원본은 파일 하나와 함께 써 주세요.")
         return 2
-    total = bad = 0
+    total = bad = unread = 0
     for path in files:
-        broken, changed = [], None
+        broken, changed, at = [], None, path  # at: 지금 읽는 파일. 오류를 낼 때 이름을 바로 적는다
         try:
             raw = load(path)
+            at = old or path
             before = load(old) if old else None
+            for at, body in ((path, raw), (old, before)):
+                if body is None:
+                    continue
+                if not body.strip():
+                    print(f"{at}: 빈 파일입니다.")
+                    return 2
+                if path.lower().endswith((".srt", ".vtt")) and not has_cue(body):
+                    print(f"{at}: 자막 칸을 찾지 못했습니다. 시간 줄(00:00:01,000 --> 00:00:03,000)이 있는지 봐 주세요.")
+                    return 2
+            at = path
             if path.lower().endswith((".srt", ".vtt")):
                 out = check_subtitle(raw, tall)
                 if old:
@@ -384,6 +407,7 @@ def main(argv):
                 new = json.loads(raw)
                 out = check_ui(new)
                 if old:
+                    at = old
                     was = json.loads(before)
                     broken, changed = broken_ui(new, was), changed_ui(new, was)
             else:
@@ -391,13 +415,13 @@ def main(argv):
                 if old:
                     changed = compare_text(raw, before)
         except UnicodeDecodeError:
-            print(f"{path}: 글자를 읽지 못했습니다. UTF-8로 저장해 주세요.")
+            print(f"{at}: 글자를 읽지 못했습니다. UTF-8로 저장해 주세요.")
             return 2
         except json.JSONDecodeError as e:
-            print(f"{path}: JSON 모양이 아닙니다. {e.lineno}줄을 봐 주세요.")
+            print(f"{at}: JSON 모양이 아닙니다. {e.lineno}줄을 봐 주세요.")
             return 2
         except OSError as e:
-            print(f"{path}: 파일을 열지 못했습니다. {e.strerror}")
+            print(f"{at}: 파일을 열지 못했습니다. {e.strerror}")
             return 2
         if old:
             bad += len(broken)
@@ -413,10 +437,11 @@ def main(argv):
             if wrapped:
                 print(f"{path}: 줄바꿈과 띄어쓰기만 바뀐 곳 {len(wrapped)}군데\n  " + ", ".join(w for w, _, _ in wrapped))
         total += len(out)
+        unread += sum(why.startswith("시간을 읽을 수 없음") for _, why, _ in out)
         print(f"{path}: 읽어 볼 곳 {len(out)}군데")
         for where, why, text in out:
             print(f"  [{where}] {why}\n      {one(text)}")
-    return 2 if bad else 1 if total else 0
+    return 2 if bad or unread else 1 if total else 0
 
 
 def one(text):

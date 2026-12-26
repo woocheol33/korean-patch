@@ -219,6 +219,17 @@ class Command(unittest.TestCase):
             (p / "new.srt").write_text(OLD.replace("00:00:04,000", "00:00:04,300"), encoding="utf-8")
             self.assertEqual(self.run_it(str(p / "new.srt"), "--원본", str(p / "old.srt")).returncode, 2)
 
+    def test_bad_files_are_named(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = pathlib.Path(d)
+            for n, t in {"ok.srt": OLD, "empty.srt": "", "plain.srt": "그냥 글입니다.", "ok.json": '{"a":"안녕하세요"}', "bad.json": "{", "gone.json": '{"m":{"a":"안녕하세요"}}', "had.json": '{"items":[],"m":{"a":"안녕하세요"}}'}.items():
+                (p / n).write_text(t, encoding="utf-8")
+            for args, said in [(["empty.srt"], "empty.srt: 빈 파일"), (["plain.srt"], "plain.srt: 자막 칸을 찾지"), (["ok.srt", "--원본", "plain.srt"], "plain.srt: 자막 칸을 찾지"), (["ok.json", "--원본", "bad.json"], "bad.json: JSON"), (["gone.json", "--원본", "had.json"], "[items] 키가 사라짐")]:
+                r = self.run_it(*[a if a.startswith("--") else str(p / a) for a in args])
+                self.assertEqual((r.returncode, r.stderr), (2, ""), args)
+                self.assertIn(said, r.stdout)
+            self.assertEqual(self.run_it("--세로").returncode, 2)
+
 
 if __name__ == "__main__":
     unittest.main()

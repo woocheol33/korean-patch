@@ -61,8 +61,8 @@ section{padding-top:clamp(72px,10vw,120px)}
 .alt{padding:15px 0;font-weight:600}
 .qn{flex-basis:100%;margin-top:10px;text-wrap:pretty}
 .open{display:flex;width:max-content;min-height:48px;align-items:center;padding:0 18px;margin:0 0 10px;border:2px solid var(--ink);font-weight:700;text-decoration:none}
-.qn>.see:only-of-type{display:inline-block;color:var(--sub);font-weight:400}@media(max-width:759px){.qn>.see:only-of-type{display:block}}.see{display:block;padding:10px 0;font-weight:600;text-decoration:underline;text-underline-offset:4px}
-.full{display:block;width:100%;margin:12px 0 0;padding:12px;border:1.5px solid var(--ink);border-radius:0;font:400 var(--s)/1.6 var(--sans);color:var(--ink);background:#fff;resize:vertical}
+.qn>.see:only-child{display:inline-block;color:var(--sub);font-weight:400}@media(max-width:759px){.qn>.see:only-child{display:block}}.see{display:block;padding:10px 0;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.blocked{margin:12px 0 0;font-weight:600}.full{display:block;width:100%;margin:12px 0 0;padding:12px;border:1.5px solid var(--ink);border-radius:0;font:400 var(--s)/1.6 var(--sans);color:var(--ink);background:#fff;resize:vertical}
 /* 시키는 말 */
 .asks{list-style:none;margin:28px 0 0;padding:0;border-top:2px solid var(--ink)}
 .asks li{border-bottom:1.5px solid var(--line2)}
@@ -95,9 +95,9 @@ section{padding-top:clamp(72px,10vw,120px)}
 .make{display:grid;gap:32px;margin-top:28px;border-top:2px solid var(--ink);padding-top:28px}
 fieldset{border:0;margin:0 0 24px;padding:0}legend,label.t{display:block;font:700 var(--l)/1.4 var(--bat);padding:0;margin:0 0 10px}
 .opts{display:flex;flex-wrap:wrap;gap:8px}.opts label{position:relative}.opts input{position:absolute;opacity:0;inset:0;margin:0;width:100%;height:100%;cursor:pointer}
-.opts span{display:flex;align-items:center;min-height:46px;padding:0 16px;border:1.5px solid var(--line)}
+.opts span{display:flex;align-items:center;min-height:46px;padding:0 16px;border:1.5px solid #5f8f74}
 .opts input:checked+span{border-color:var(--ink);background:var(--ink);color:#fff;font-weight:600}.opts input:focus-visible+span{outline:3px solid #2b6fd6;outline-offset:3px}
-input[type=text]{width:100%;min-height:50px;border:1.5px solid var(--line);border-radius:0;padding:0 14px;background:#fff}input::placeholder{color:#697870}
+input[type=text]{width:100%;min-height:50px;border:1.5px solid #5f8f74;border-radius:0;padding:0 14px;background:#fff}input::placeholder{color:#697870}
 .mine{background:var(--tint);padding:24px 22px 26px;align-self:start}.mine h3{font:700 var(--l)/1.4 var(--bat)}
 .mine ul{list-style:none;margin:12px 0 22px;padding:0;min-height:44px}.mine li{font:400 30px/1.3 var(--hand);color:var(--pen)}.mine li.no{font:400 var(--m)/1.6 var(--sans);color:var(--sub)}
 .mine .go{width:100%}.next{margin-top:14px}
@@ -146,7 +146,7 @@ footer{margin-top:clamp(72px,10vw,120px);border-top:2px solid var(--line);paddin
 <div class="ans">
 <div class="sheet"><p>일요일 아침에 <del>눈을 뜨면 저는</del> <ins>눈 뜨면</ins> 제일 먼저 <del>냉장고를</del> <ins>냉장고부터</ins> 열어 봐요.</p><p>오늘 <del>냉장고 안에는</del> <ins>냉장고에는</ins> 계란 두 <del>알과</del> <ins>알이랑</ins> 정체를 알 수 없는 반찬통 <del>하나가 존재하고 있어요.</del> <ins>하나가 있네요.</ins></p><p>저 반찬통은 <del>열지 않을 거예요,</del> <ins>안 열 거예요.</ins> 우리는 서로의 사생활을 존중하는 사이거든요.</p><p>그래서 장을 보러 가기로 <del>결정을 가졌어요.</del> <ins>했어요.</ins></p></div>
 <div class="chg"><h3>함께 돌아온 목록</h3><ol><li>눈을 뜨면 저는 제일 먼저 냉장고를 → 눈 뜨면 제일 먼저 냉장고부터</li><li>하나가 존재하고 있어요 → 하나가 있네요</li><li>장을 보러 가기로 결정을 가졌어요 → 장을 보러 가기로 했어요</li></ol><p>그 밖에 말투를 조금 다듬고, 이야기가 바뀌는 곳에서 줄을 띄웠어요.</p><p class="back">"2번은 원래대로 해 줘"</p>
-<p class="said">실제로 받은 답의 일부입니다. 반찬통 농담은 글쓴이의 것이라 그대로 두었습니다. <a href="https://github.com/woocheol33/korean-patch/blob/main/examples/4_고치기_대본.md">전체 글 보기</a></p></div>
+<p class="said">실제로 받은 답의 일부입니다. 반찬통 농담은 글쓴이의 것이라 그대로 두었습니다. <a class="see" href="https://github.com/woocheol33/korean-patch/blob/main/examples/4_고치기_대본.md">전체 글 보기</a></p></div>
 </div>
 </section>
 
@@ -171,8 +171,8 @@ footer{margin-top:clamp(72px,10vw,120px);border-top:2px solid var(--line);paddin
 </section>
 
 <section id="code">
-<h2>Claude Code에는 한 줄로 설치합니다</h2>
-<p>터미널에 붙여 넣고, Claude Code를 새로 열어 평소처럼 시키세요.</p>
+<h2>Claude Code에는 두 줄로 설치합니다</h2>
+<p>터미널에 한 줄씩 붙여 넣고, Claude Code를 새로 열어 평소처럼 시키세요.</p>
 <div id="cmds"></div>
 <p class="note">자막 파일이나 앱 문구 파일도 통째로 맡길 수 있습니다. 원본은 옆에 남겨 둡니다.</p>
 </section>
@@ -339,19 +339,20 @@ function text(){var L=lines(),t=$('paste').textContent.trim();return L.length?t.
 window.KP_TEXT=text;
 function copy(t){function old(){var a=el('textarea');a.value=t;a.style.cssText='position:fixed;top:0;opacity:0';document.body.appendChild(a);a.select();var k=document.execCommand('copy');a.remove();return k?Promise.resolve():Promise.reject()}
  return navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t).catch(old):old()}
-function guide(n,ok){n.textContent='';if(!ok){n.textContent='복사한 글을 Claude 대화창에 붙여 넣으면 됩니다.';return}
+function guide(n,ok){n.textContent='';n.kept=ok?text():'';if(!ok){n.textContent='복사한 글을 Claude 대화창에 붙여 넣으면 됩니다.';return}
  go(n);see(n,'복사한 내용 보기');$('live').textContent='복사했습니다. Claude 대화창에 붙여 넣으세요.'}
-function go(n){var a=el('a','open','Claude 새 대화 열기');a.href='https://claude.ai/new';a.target='_blank';a.rel='noopener noreferrer';n.appendChild(a);n.appendChild(document.createTextNode('붙여 넣고 보내세요. "준비됐습니다"라는 답이 오면 '));var s=el('a','','시키는 말');s.href='#ask';n.appendChild(s);n.appendChild(document.createTextNode('을 보내면 됩니다. 프로젝트 지침 칸에 넣어 두면 매번 붙이지 않아도 됩니다.'))}
-function box(n){var b=el('textarea','full');b.readOnly=true;b.rows=9;b.value=text();b.setAttribute('aria-label','복사할 글 전체');n.appendChild(b);return b}
+function go(n){var a=el('a','open','Claude 새 대화 열기');a.href='https://claude.ai/new';a.target='_blank';a.rel='noopener noreferrer';n.appendChild(a);n.appendChild(document.createTextNode('붙여 넣고 보내세요. "준비됐습니다"라는 답이 오면 '));n.appendChild(document.createTextNode('평소처럼 시키면 됩니다. 프로젝트 지침 칸에 넣어 두면 매번 붙이지 않아도 됩니다.'));var s=el('a','see','어떻게 시키는지 보기');s.href='#ask';n.appendChild(s)}
+function box(n){var b=el('textarea','full');b.readOnly=true;b.rows=9;b.value=n.kept||text();b.setAttribute('aria-label','복사할 글 전체');n.appendChild(b);return b}
 function see(n,s){var a=el('button','see',s);a.type='button';a.setAttribute('aria-expanded','false');a.onclick=function(){var b=n.querySelector('.full');if(b)b.remove();else box(n);a.setAttribute('aria-expanded',String(!b))};n.appendChild(a)}
 function pick(b){b.focus({preventScroll:true});b.select();b.scrollTop=0}
-function fail(n){n.textContent='자동 복사가 막혔습니다. 아래 글을 모두 골라 두었으니 복사해 주세요. 휴대폰은 파란 부분을 길게 누르고, 윈도우는 Ctrl+C, 맥은 ⌘C를 누르면 됩니다.';var b=box(n);b.onclick=function(){pick(b)};b.style.marginBottom='12px';go(n);$('live').textContent='자동 복사가 막혔습니다. 골라 둔 글을 복사해 주세요.';pick(b)}
-see($('qn'),'붙일 글 먼저 보기 (7,800자쯤)');
+function fail(n){n.kept=text();n.textContent='자동 복사가 막혔습니다. 아래 글을 모두 골라 두었으니 복사해 주세요. 휴대폰은 파란 부분을 길게 누르고, 윈도우는 Ctrl+C, 맥은 ⌘C를 누르면 됩니다.';var b=box(n);b.onclick=function(){pick(b)};b.style.marginBottom='12px';go(n);$('live').textContent='자동 복사가 막혔습니다. 골라 둔 글을 복사해 주세요.';pick(b)}
+
+function first(){var q=$('qn');q.kept='';q.textContent='복사해서 Claude 새 대화에 붙이고, 평소처럼 시키면 됩니다. ';see(q,'붙일 글 먼저 보기 (7,800자쯤)')}first();
 $('quick').onclick=function(){var q=$('qn');copy(text()).then(function(){$('quick').textContent='복사했습니다';guide(q,1);setTimeout(function(){$('quick').textContent='바로 복사하기'},2500)},function(){fail(q)})};
-$('f').addEventListener('input',show);show();
+$('f').addEventListener('input',function(){show();first()});show();
 $('copy').onclick=function(){copy(text()).then(function(){$('copy').textContent='복사했습니다';guide($('next'),1);setTimeout(function(){$('copy').textContent='전부 복사하기'},2500)},function(){fail($('next'))})};
-function tap(b,i,x){b.onclick=function(){copy(x).then(function(){i.textContent='복사했습니다';$('live').textContent='복사했습니다';setTimeout(function(){i.textContent='복사'},1800)},function(){var o=b.nextElementSibling;if(!o||o.className!=='full'){o=el('textarea','full');o.readOnly=true;o.rows=3;o.value=x;o.setAttribute('aria-label','복사할 글');o.onclick=function(){pick(o)};b.after(o)}$('live').textContent='자동 복사가 막혔습니다. 골라 둔 글을 복사해 주세요.';pick(o)})}}
-['claude plugin marketplace add woocheol33/korean-patch && claude plugin install korean-patch@uchal-korean-patch'].forEach(function(x){var b=el('button','cmd'),i=el('span','cp','복사');b.type='button';b.appendChild(el('code','',x.replace('&& ','&&\n')));b.appendChild(i);$('cmds').appendChild(b);tap(b,i,x)});
+function tap(b,i,x){var o;b.onclick=function(){copy(x).then(function(){i.textContent='복사했습니다';$('live').textContent='복사했습니다';setTimeout(function(){i.textContent='복사'},1800)},function(){if(!o){o=el('textarea','full');o.readOnly=true;o.rows=3;o.value=x;o.setAttribute('aria-label','복사할 글');o.onclick=function(){pick(o)};b.after(o);o.before(el('p','blocked','자동 복사가 막혔습니다. 골라 둔 글을 직접 복사해 주세요.'))}$('live').textContent='자동 복사가 막혔습니다. 골라 둔 글을 복사해 주세요.';pick(o)})}}
+['claude plugin marketplace add woocheol33/korean-patch','claude plugin install korean-patch@uchal-korean-patch'].forEach(function(x){var b=el('button','cmd'),i=el('span','cp','복사');b.type='button';b.appendChild(el('code','',x));b.appendChild(i);$('cmds').appendChild(b);tap(b,i,x)});
 })();
 </script>
 </body>

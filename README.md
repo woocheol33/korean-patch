@@ -16,10 +16,11 @@
 
 매번 붙이기 번거로우면 Claude 프로젝트의 지침 칸에 넣어 두세요. 그 프로젝트의 모든 대화에 적용됩니다.
 
-**Claude Code를 쓴다면** 터미널에 이 한 줄을 붙여 넣으세요.
+**Claude Code를 쓴다면** 터미널에 이 두 줄을 차례로 붙여 넣으세요.
 
 ```
-claude plugin marketplace add woocheol33/korean-patch && claude plugin install korean-patch@uchal-korean-patch
+claude plugin marketplace add woocheol33/korean-patch
+claude plugin install korean-patch@uchal-korean-patch
 ```
 
 그다음 Claude Code를 새로 열고 "대본 써 줘"처럼 말하면 됩니다.

@@ -27,6 +27,16 @@ claude plugin install korean-patch@uchal-korean-patch
 
 그다음 Claude Code를 새로 열고 "대본 써 줘"처럼 말하면 됩니다.
 
+## 기능 둘러보기
+
+[한국어 패치 페이지](https://woocheol33.github.io/korean-patch/)의 실제 화면입니다.
+
+<img width="100%" alt="기능 1: 붙여 넣은 글에서 어색한 말에 빨간 줄을 긋는 화면" src="docs/diary/f1.png">
+
+<img width="100%" alt="기능 2: 같은 부탁에 그냥 받은 답과 패치를 붙이고 받은 답을 나란히 놓은 화면" src="docs/diary/f2.png">
+
+<img width="100%" alt="기능 3: 고친 곳을 번호로 알려 주고 번호로 되돌리는 화면" src="docs/diary/f3.png">
+
 ## 이렇게 시키세요
 
 `[ ]` 안을 내 이야기로 바꾸면 됩니다.

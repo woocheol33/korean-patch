@@ -18,6 +18,14 @@ def core(text, end):
 
 
 class Docs(unittest.TestCase):
+    def test_page_sends_nothing(self):
+        """페이지는 여는 것만으로 밖에 아무것도 보내지 않는다. 비공식 안내와 글꼴 저작권 표시도 있어야 한다."""
+        page = (ROOT / "docs/index.html").read_text(encoding="utf-8")
+        self.assertIsNone(re.search(r"<(script|img|iframe)[^>]*\ssrc=|<link[^>]*href=\"http|url\(['\"]?http|@import|fetch\(|XMLHttpRequest|sendBeacon|localStorage|document\.cookie", page))
+        for needle in ("비공식 도구", "The Gowun Batang Project Authors", "NHN Corporation"):
+            self.assertIn(needle, page)
+        self.assertIn("비공식 도구", (ROOT / "README.md").read_text(encoding="utf-8"))
+
     def test_same_standard_everywhere(self):
         """붙여 쓰는 사람, 스킬, 출력 스타일이 같은 기준을 받는다."""
         paste = core(PASTE, "이 글만 받았으면")
@@ -68,8 +76,8 @@ class Docs(unittest.TestCase):
         """README 전후 표도 실제 답과 같아야 한다."""
         flat = lambda t: re.sub(r"[\s*]+", " ", t)
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
-        rows = re.findall(r"\| \[[^\]]+\]\((docs/시험원문/다섯가지/[^)]+)\)[^|]*\| ([^|]+) \| ([^|]+) \|", readme)
-        self.assertEqual(len(rows), 3)
+        rows = re.findall(r"\| \[[^\]]+\]\((docs/시험원문/직무별/[^)]+)\)[^|]*\| ([^|]+) \| ([^|]+) \|", readme)
+        self.assertEqual(len(rows), 4)
         for name, off, on in rows:
             text = flat((ROOT / name).read_text(encoding="utf-8"))
             self.assertIn(off, text)

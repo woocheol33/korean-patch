@@ -6,8 +6,8 @@
 <meta name="format-detection" content="telephone=no, date=no, address=no">
 <meta name="theme-color" content="#ffffff">
 <title>한국어 패치</title>
-<meta name="description" content="대화 맨 앞에 붙이면 Claude가 한국어를 사람이 말하듯 씁니다.">
-<meta property="og:type" content="website"><meta property="og:title" content="한국어 패치"><meta property="og:description" content="대화 맨 앞에 붙이면 Claude가 한국어를 사람이 말하듯 씁니다."><meta property="og:url" content="https://woocheol33.github.io/korean-patch/"><meta property="og:image" content="https://woocheol33.github.io/korean-patch/share.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Claude가 한국어를 사람이 말하듯 쓰게 돕는 글쓰기 지침입니다. 개인이 만든 비공식 도구입니다.">
+<meta property="og:type" content="website"><meta property="og:title" content="한국어 패치"><meta property="og:description" content="Claude가 한국어를 사람이 말하듯 쓰게 돕는 글쓰기 지침입니다. 개인이 만든 비공식 도구입니다."><meta property="og:url" content="https://woocheol33.github.io/korean-patch/"><meta property="og:image" content="https://woocheol33.github.io/korean-patch/share.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' fill='%23fff' stroke='%2359a57c' stroke-width='2'/%3E%3Cpath d='M7 18c6-5 11 3 18-4' fill='none' stroke='%23e0281a' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
 /*FONTS*/
@@ -58,6 +58,7 @@ section{padding-top:clamp(72px,10vw,120px)}
 .alt{padding:15px 0;font-weight:600}
 .qn{flex-basis:100%;margin-top:10px;text-wrap:pretty}
 .open{display:flex;width:max-content;min-height:48px;align-items:center;padding:0 18px;margin:0 0 10px;border:2px solid var(--ink);font-weight:700;text-decoration:none}
+.steps{margin:0;padding-left:1.5em}.steps li{margin-bottom:10px;padding-left:4px}.steps li::marker{font-weight:700;color:var(--pen)}.steps .open{margin:0}.hint{margin-top:4px;color:var(--sub)}.steps .see,.hint .see{display:inline-block;margin:-10px 0}
 .qn>.see:only-child{display:inline-block;color:var(--sub);font-weight:400}@media(max-width:759px){.qn>.see:only-child{display:block}}.see{display:block;padding:10px 0;font-weight:600;text-decoration:underline;text-underline-offset:4px}
 .blocked{margin:12px 0 0;font-weight:600}.full{display:block;width:100%;margin:12px 0 0;padding:12px;border:1.5px solid var(--ink);border-radius:0;font:400 var(--s)/1.6 var(--sans);color:var(--ink);background:#fff;resize:vertical}
 /* 시키는 말 */
@@ -70,13 +71,12 @@ section{padding-top:clamp(72px,10vw,120px)}
 /* 나란히 */
 .pt{margin-top:22px;border-bottom:1.5px solid var(--line);overflow-x:auto;scrollbar-width:none}
 .pt .tab{font-size:var(--l);flex:none}.pt .tab:first-child{margin-left:0;padding-left:0}.pt .tab:first-child[aria-pressed=true]::after{left:0}
-@media(max-width:759px){.pt .tab{font-size:var(--m);padding:0 12px}.pt .tab[aria-pressed=true]::after{left:12px;right:12px}}
-@media(max-width:360px){.pt .tab{padding:0 8px;font-size:16px}.pt .tab[aria-pressed=true]::after{left:8px;right:8px}}
+@media(max-width:759px){.pt{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between}.pt .tab{font-size:var(--m);padding:0;justify-self:start}.pt .tab[aria-pressed=true]::after{left:0;right:0}}
 .req{margin-top:22px;max-width:46em}.req b{display:block;font-size:var(--s);color:var(--sub);font-weight:600}.req p{white-space:pre-line}.req p.cut{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:20px;border:2px solid var(--line)}
 .two>div{padding:24px 28px 30px;min-width:0}.two>div+div{border-left:2px solid var(--line);background:var(--tint)}
 .two h3{font:700 var(--l)/1.4 var(--bat);margin-bottom:14px}.two .on h3{color:var(--pen)}
-.txt{font:400 var(--m)/1.75 var(--bat);white-space:pre-line}.txt b{font-weight:700}
+.txt{font:400 var(--m)/1.75 var(--bat);white-space:pre-line}.txt b{font-weight:700}.txt table{border-collapse:collapse;width:100%;white-space:normal;font-size:var(--s);line-height:1.6}.txt th,.txt td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}.txt th:first-child,.txt td:first-child{white-space:nowrap}
 .sw{display:none}
 @media(max-width:859px){.two{grid-template-columns:1fr;border-top:0;margin-top:0}.two>div{padding:20px 18px 26px}.two>div+div{border-left:0}.two[data-on="0"]>.on,.two[data-on="1"]>.off{display:none}.two h3{display:none}
 .sw{display:grid;grid-template-columns:1fr 1fr;margin-top:20px;border:2px solid var(--line)}.sw button{min-height:48px;text-align:center;font:700 var(--m)/1 var(--bat);color:var(--sub)}.sw button+button{border-left:2px solid var(--line)}.sw button[aria-pressed=true]{color:#fff;background:var(--ink)}.sw button+button[aria-pressed=true]{background:var(--pen)}}
@@ -96,14 +96,14 @@ fieldset{border:0;margin:0 0 24px;padding:0}legend,label.t{display:block;font:70
 .opts input:checked+span{border-color:var(--ink);background:var(--ink);color:#fff;font-weight:600}.opts input:focus-visible+span{outline:3px solid #2b6fd6;outline-offset:3px}
 input[type=text]{width:100%;min-height:50px;border:1.5px solid #5f8f74;border-radius:0;padding:0 14px;background:#fff}input::placeholder{color:#697870}
 .mine{background:var(--tint);padding:24px 22px 26px;align-self:start}.mine h3{font:700 var(--l)/1.4 var(--bat)}
-.mine ul{list-style:none;margin:12px 0 22px;padding:0;min-height:44px}.mine li{font:400 30px/1.3 var(--hand);color:var(--pen)}.mine li.no{font:400 var(--m)/1.6 var(--sans);color:var(--sub)}
+.mine ul{list-style:none;margin:12px 0 22px;padding:0;min-height:44px}.mine ul li{font:400 30px/1.3 var(--hand);color:var(--pen)}.mine ul li.no{font:400 var(--m)/1.6 var(--sans);color:var(--sub)}
 .mine .go{width:100%}.next{margin-top:14px}
 /* 명령 */
 .cmd{display:flex;width:100%;align-items:center;justify-content:space-between;gap:16px;border:2px solid var(--line);padding:18px 20px;margin-top:24px}.cmd:hover{background:var(--tint)}.cmd code{white-space:pre-wrap;font:500 var(--s)/1.6 ui-monospace,Menlo,Consolas,monospace;word-break:normal;overflow-wrap:break-word}
 .note{margin-top:14px;max-width:46em}
 .plain{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:14px 48px}.plain li{border-top:1.5px solid var(--line2);padding-top:14px}.plain b{display:block;font:700 var(--l)/1.5 var(--bat)}
 .more{display:inline-block;padding:12px 0;font-weight:600}
-footer{margin-top:clamp(72px,10vw,120px);border-top:2px solid var(--line);padding:20px 0 calc(44px + env(safe-area-inset-bottom));font-size:var(--s);color:var(--sub)}footer a{display:inline-block;padding:10px 0;margin-right:20px}
+footer{margin-top:clamp(72px,10vw,120px);border-top:2px solid var(--line);padding:20px 0 calc(44px + env(safe-area-inset-bottom));font-size:var(--s);color:var(--sub)}footer a{display:inline-block;padding:10px 0;margin-right:20px}footer .ln{padding:0;margin:0}footer p+p{margin-top:4px}
 @media(min-width:860px){.ans{grid-template-columns:1.35fr 1fr;gap:48px}.make{grid-template-columns:1.2fr 1fr;gap:56px}.mine{position:sticky;top:20px;padding:30px}.plain{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pen path,.fix,.in{animation-duration:.01ms;animation-delay:0s}}
 </style>
@@ -113,7 +113,7 @@ footer{margin-top:clamp(72px,10vw,120px);border-top:2px solid var(--line);paddin
 <header><b>한국어 패치</b><a href="https://github.com/woocheol33/korean-patch">깃허브</a></header>
 <main>
 <h1><span>Claude가 쓴 한국어,</span> <span>아직도 고쳐 쓰시나요?</span></h1>
-<p class="lead">Claude 대화 맨 앞에 붙이는 글쓰기 지침입니다. 붙이면 대본, 자막, SNS 글을 사람이 말하듯 씁니다.</p>
+<p class="lead">Claude 대화 맨 앞에 붙이는 글쓰기 지침입니다. 대본, 자막, SNS 글, 안내문을 사람이 말하듯 쓰게 도와줍니다.</p>
 <div class="do"><button class="go" id="quick" type="button">바로 복사하기</button><a class="alt" href="#make">말투 고르고 복사하기</a><div class="qn" id="qn">복사해서 Claude 새 대화에 붙이고, 평소처럼 시키면 됩니다. </div></div>
 <div class="bar"><div class="tabs" role="group" aria-label="예문 고르기" id="tabs"></div><div class="key" aria-hidden="true"><span>검은 글씨는 패치 없이</span><span class="red">빨간 글씨는 패치를 붙이고</span></div></div>
 <div id="stage"></div>
@@ -122,7 +122,7 @@ footer{margin-top:clamp(72px,10vw,120px);border-top:2px solid var(--line);paddin
 
 <section id="ask">
 <h2>붙였으면 이렇게 시키세요</h2>
-<p>누르면 복사됩니다. 빨간 글씨 자리에는 내 이야기를 적으세요.</p>
+<p>패치를 먼저 보낸 대화에 쓰세요. 누르면 복사되고, 대괄호 안만 내 이야기로 바꾸면 됩니다.</p>
 <ul class="asks" id="asks"></ul>
 </section>
 
@@ -179,7 +179,7 @@ footer{margin-top:clamp(72px,10vw,120px);border-top:2px solid var(--line);paddin
 <ul class="plain"><li><b>짧은 앱 문구는 패치 없이도 잘합니다.</b>대본, SNS 글, 번역처럼 이어지는 글에 써 보세요.</li><li><b>약관, 계약서, 논문에는 쓰지 마세요.</b>말하듯 바꿔 버립니다.</li><li><b>이미 찍은 영상의 자막은 맞춤법과 줄바꿈만 고칩니다.</b>들리는 말과 글자가 달라지면 안 되니까요.</li><li><b>고친 글이 늘 더 낫지는 않습니다.</b>바뀐 곳을 한번 훑어보고 쓰세요.</li></ul>
 </section>
 </main>
-<footer><a href="https://github.com/woocheol33/korean-patch">깃허브에서 전부 보기</a><a href="https://github.com/woocheol33/korean-patch/issues">어색한 문장 알려 주기</a><p>고른 말투는 이 화면 안에만 있고 어디에도 보내지 않습니다. 누구나 가져다 쓸 수 있습니다(MIT).</p></footer>
+<footer><a href="https://github.com/woocheol33/korean-patch">깃허브에서 전부 보기</a><a href="https://github.com/woocheol33/korean-patch/issues">어색한 문장 알려 주기</a><p>개인이 만든 비공식 도구입니다. Claude를 만든 Anthropic과는 관계가 없습니다.</p><p>글꼴은 고운바탕과 나눔손글씨 펜이고 둘 다 <a class="ln" href="https://github.com/woocheol33/korean-patch/tree/main/licenses">SIL 오픈 폰트 라이선스 1.1</a>입니다.</p><p>고른 말투는 이 화면 안에만 있고 어디에도 보내지 않습니다. 누구나 가져다 쓸 수 있습니다(MIT).</p></footer>
 </div>
 <div class="vh" aria-live="polite" id="live"></div>
 <script type="text/plain" id="paste">/*PASTE*/</script>
@@ -189,10 +189,10 @@ footer{margin-top:clamp(72px,10vw,120px);border-top:2px solid var(--line);paddin
 var $=function(i){return document.getElementById(i)},el=function(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 // 원고지에 올린 문장은 docs/시험원문의 실제 답이다(tests가 확인한다). 배열은 [둘이 같은 글] 또는 [패치 없이 쓴 글, 패치를 붙이고 쓴 글]
 var EX=[
-{n:'SNS 글',p:[['케이크는 '],['지금처럼','전처럼'],[' 11시부터 '],['만나실 수 있어요.','나와요.']],s:'빵집 문 여는 시간이 바뀐다고 인스타 글을 써 달라고 했습니다.'},
+{n:'안내문',p:[['가마에서 '],['굽는 과정에서','구운 접시에'],[' 금이 '],['가,','가서'],[' 다시 구워야 '],['하게 되었습니다.','합니다.']],s:'접시를 늦게 보낸다고 손님에게 알리는 글을 써 달라고 했습니다.'},
+{n:'인스타 글',p:[['담아 갈','담을'],[' 통을 가져오시면 500원 더 '],['할인','빼 드려요.']],s:'반찬 가게의 저녁 할인을 알리는 글을 써 달라고 했습니다.'},
 {n:'대본',p:[['그래서 ','그러다 '],['카페인'],[' 효과가 떨어지면,','이 빠지면?'],[' 밀려 있던 '],['아데노신이 달라붙으면서 졸음이 확','졸음이'],[' 몰려옵니다.']],s:'커피를 마셔도 졸린 까닭을 1분 대본으로 써 달라고 했습니다.'},
-{n:'자막',p:[['모든 피아노는','피아노는 다'],[' '],['조금씩 거짓말을','거짓말을 조금씩'],[' 해요']],s:'피아노 조율사 인터뷰를 한국어 자막으로 옮겨 달라고 했습니다.'},
-{n:'번역',p:[['아버지는 시계를 고치'],['는 일을 하시지만','는데,'],[' 늘 '],['지각하신다.','늦는다.']],s:'영어로 쓴 짧은 글을 옮겨 달라고 했습니다.'}];
+{n:'자막',p:[['모든 피아노는','피아노는 다'],[' '],['조금씩 거짓말을','거짓말을 조금씩'],[' 해요']],s:'피아노 조율사 인터뷰를 한국어 자막으로 옮겨 달라고 했습니다.'}];
 var N=10,cur=0;
 function draw(k){cur=k;var ex=EX[k],st=$('stage');st.textContent='';var pa=el('div','paper'),cells=[],row;N=+getComputedStyle(document.documentElement).getPropertyValue('--n');
  pa.setAttribute('role','img');pa.setAttribute('aria-label','패치 없이: '+ex.p.map(function(q){return q[0]}).join('')+' 패치를 붙이고: '+ex.p.map(function(q){return q.length>1?q[1]:q[0]}).join(''));
@@ -217,22 +217,26 @@ var rw=innerWidth;addEventListener('resize',function(){if(innerWidth!==rw){rw=in
 [['대본','[주제]로 1분짜리 영상 대본 써 줘. 보는 사람은 [누구]야. 자료: [있었던 일, 숫자]'],
 ['자막','이 영어 자막을 한국어 자막으로 만들어 줘. [누구] 인터뷰야. [자막 붙이기]'],
 ['인스타 글','우리 가게 인스타에 올릴 글 써 줘. 자료: [날짜, 시간, 가격]'],
+['고객 안내문','손님에게 보낼 안내문 써 줘. 자료: [바뀌는 것, 날짜, 손님이 할 일]'],
 ['X 글','X에 올릴 글 하나 써 줘. 읽는 사람은 [누구]야. 가장 뜻밖이었던 사실을 첫 줄에 바로 적고, 끝에는 읽는 사람이 해 볼 일을 하나 적어 줘. 자료: [해 본 일, 결과]'],
 ['카드뉴스','[주제]로 카드뉴스 6장 만들어 줘. 보는 사람은 [누구]야. 표지에 몇 가지인지 적고, 장마다 번호를 붙이고, 마지막 장에는 한눈에 보는 확인 목록을 넣어 줘. 자료: [넣을 내용]'],
 ['쓴 글 고치기','이 글 자연스럽게 고쳐 줘. [글 붙이기]']].forEach(function(a){var li=el('li'),b=el('button'),q=el('span','q'),i=el('span','cp','복사');b.type='button';b.appendChild(el('b','',a[0]));
  a[1].split(/(\[[^\]]+\])/).forEach(function(s){if(s)q.appendChild(s[0]==='['?el('em','',s):document.createTextNode(s))});b.appendChild(q);b.appendChild(i);li.appendChild(b);$('asks').appendChild(li);tap(b,i,a[1])});
 // 같은 부탁, 두 가지 답
 var P=JSON.parse($('pairs').textContent),V={
-'대본':['여덟 번 가운데 여섯 번 패치 쪽을 골랐습니다.','패치는 말할 글만 줍니다. 화면과 시간도 필요하면 "장면마다 시간과 화면도 적어 줘"라고 하세요. 그렇게 부탁하면 4 대 4로 비겼습니다.'],
-'자막':['여덟 번 가운데 일곱 번 패치 쪽을 골랐습니다.',''],
-'인스타':['여덟 번 가운데 일곱 번 패치 쪽을 골랐습니다.',''],
+'대본':['열여섯 번 가운데 열 번 패치 쪽을 골랐습니다.','비슷한 부탁 두 가지를 두 번씩 쓰게 했고, 여기에는 그 가운데 맨 처음 받은 답을 실었습니다. 패치는 말할 글만 줍니다. 화면과 시간도 필요하면 "장면마다 시간과 화면도 적어 줘"라고 하세요.'],
+'자막':['열여섯 번 가운데 열세 번 패치 쪽을 골랐습니다.','비슷한 부탁 두 가지를 두 번씩 쓰게 했고, 여기에는 그 가운데 맨 처음 받은 답을 실었습니다.'],
+'인스타':['열여섯 번 가운데 열두 번 패치 쪽을 골랐습니다.','비슷한 부탁 두 가지를 두 번씩 쓰게 했고, 여기에는 그 가운데 맨 처음 받은 답을 실었습니다. 글 아래에 붙은 질문은 빼고 올리세요.'],
+'안내문':['열여섯 번 가운데 열세 번 패치 쪽을 골랐습니다.','비슷한 부탁 두 가지를 두 번씩 쓰게 했고, 여기에는 그 가운데 맨 처음 받은 답을 실었습니다.'],
 'X글':['여덟 번 가운데 두 번만 패치 쪽을 골랐습니다. 졌습니다.','핵심이 첫 줄에 바로 나오지 않았기 때문입니다. 위의 "시키는 말"처럼 한 줄을 더 적으니 4 대 4가 됐습니다.'],
 '카드뉴스':['여덟 번 가운데 두 번만 패치 쪽을 골랐습니다. 졌습니다.','번호와 확인 목록이 없었기 때문입니다. 위의 "시키는 말"처럼 한 줄을 더 적으니 7 대 1로 바뀌었습니다.']};
-function rich(n,s){n.textContent='';s.replace(/^```\w*\n?|\n?```$/g,'').replace(/^---$/gm,'').replace(/\n{3,}/g,'\n\n').split(/(\*\*[^*\n]+\*\*|^#+ .+$)/m).forEach(function(x){if(!x)return;n.appendChild(/^\*\*.+\*\*$/.test(x)?el('b','',x.slice(2,-2)):/^#+ /.test(x)?el('b','',x.replace(/^#+ /,'').replace(/\*\*/g,'')):document.createTextNode(x))})}
+// 표는 Claude 화면에서처럼 표로 보여 준다. 기호째 두면 패치 없는 답이 실제보다 나빠 보인다
+function rich(n,s){n.textContent='';s.split(/((?:^\|.*\|[ ]*(?:\n|$))+)/m).forEach(function(part){if(part[0]!=='|'){words(n,part);return}var t=el('table');part.trim().split('\n').forEach(function(l,i){if(/^[|\s:-]+$/.test(l))return;var tr=el('tr');l.trim().slice(1,-1).split('|').forEach(function(x){var c=el(i?'td':'th');words(c,x.trim());tr.appendChild(c)});t.appendChild(tr)});n.appendChild(t)})}
+function words(n,s){s.replace(/^```\w*\n?|\n?```$/g,'').replace(/^---$/gm,'').replace(/\n{3,}/g,'\n\n').split(/(\*\*[^*\n]+\*\*|^#+ .+$)/m).forEach(function(x){if(!x)return;n.appendChild(/^\*\*.+\*\*$/.test(x)?el('b','',x.slice(2,-2)):/^#+ /.test(x)?el('b','',x.replace(/^#+ /,'').replace(/\*\*/g,'')):document.createTextNode(x))})}
 function pair(k){var x=P[k];$('req').textContent=x.q;$('req').className='cut';$('reqmore').hidden=$('req').scrollHeight<=$('req').clientHeight+2;$('reqmore').style.display=$('reqmore').hidden?'none':'';rich($('t0'),x.off);rich($('t1'),x.on);
  var v=V[x.n],d=$('vd');d.textContent='';d.appendChild(el('b','',v[0]));d.appendChild(document.createTextNode('어느 쪽인지 가리고 다른 Claude에게 그대로 쓸 글을 고르게 했습니다. '+v[1]));
- $('src').href='https://github.com/woocheol33/korean-patch/blob/main/docs/시험원문/다섯가지/'+x.n+'.md';[].forEach.call($('ptabs').children,function(b,i){b.setAttribute('aria-pressed',i===k)})}
-P.forEach(function(x,i){var b=el('button','tab',{'X글':'X 글','인스타':'인스타 글'}[x.n]||x.n);b.type='button';b.onclick=function(){pair(i)};$('ptabs').appendChild(b)});
+ $('src').href='https://github.com/woocheol33/korean-patch/blob/main/docs/시험원문/'+x.src+'.md';[].forEach.call($('ptabs').children,function(b,i){b.setAttribute('aria-pressed',i===k)})}
+P.forEach(function(x,i){var b=el('button','tab',{'X글':'X 글','인스타':'인스타 글','안내문':'고객 안내문'}[x.n]||x.n);b.type='button';b.onclick=function(){pair(i)};$('ptabs').appendChild(b)});
 $('reqmore').onclick=function(){$('req').className='';this.style.display='none'};
 function side(k){$('two').setAttribute('data-on',k);[].forEach.call($('sw').children,function(b,i){b.setAttribute('aria-pressed',i===k)})}
 [].forEach.call($('sw').children,function(b,i){b.onclick=function(){side(i)}});side(1);pair(0);
@@ -250,7 +254,9 @@ function copy(t){function old(){var a=el('textarea');a.value=t;a.style.cssText='
  return navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t).catch(old):old()}
 function guide(n,ok){n.textContent='';n.kept=ok?text():'';if(!ok){n.textContent='복사한 글을 Claude 대화창에 붙여 넣으면 됩니다.';return}
  go(n);see(n,'복사한 내용 보기');$('live').textContent='복사했습니다. Claude 대화창에 붙여 넣으세요.'}
-function go(n){var a=el('a','open','Claude 새 대화 열기');a.href='https://claude.ai/new';a.target='_blank';a.rel='noopener noreferrer';n.appendChild(a);n.appendChild(document.createTextNode('붙여 넣고 보내세요. "준비됐습니다"라는 답이 오면 '));n.appendChild(document.createTextNode('평소처럼 시키면 됩니다. 프로젝트 지침 칸에 넣어 두면 매번 붙이지 않아도 됩니다.'));var s=el('a','see','어떻게 시키는지 보기');s.href='#ask';n.appendChild(s)}
+function go(n){var o=el('ol','steps'),a=el('a','open','Claude 새 대화 열기'),x=el('li'),y=el('li'),z=el('li'),s=el('a','see','시킬 말 고르기'),f=el('button','see','파일로 받기');a.href='https://claude.ai/new';a.target='_blank';a.rel='noopener noreferrer';
+ x.appendChild(a);y.appendChild(document.createTextNode('붙여 넣고 그대로 보내세요. 글이 길어서 첨부 파일처럼 보일 수 있습니다.'));z.appendChild(document.createTextNode('"준비됐습니다"라는 답이 오면 평소처럼 시키세요. '));s.href='#ask';z.appendChild(s);[x,y,z].forEach(function(i){o.appendChild(i)});n.appendChild(o);
+ var h=el('p','hint','다른 답이 오면 파일로 받아 대화에 첨부해 보세요. ');f.type='button';f.onclick=function(){var u=URL.createObjectURL(new Blob([n.kept||text()],{type:'text/plain;charset=utf-8'})),d=el('a');d.href=u;d.download='한국어패치.txt';document.body.appendChild(d);d.click();d.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000)};h.appendChild(f);n.appendChild(h);n.appendChild(el('p','hint','프로젝트의 지침 칸에 넣어 두면 매번 붙이지 않아도 됩니다.'))}
 function box(n){var b=el('textarea','full');b.readOnly=true;b.rows=9;b.value=n.kept||text();b.setAttribute('aria-label','복사할 글 전체');n.appendChild(b);return b}
 function see(n,s){var a=el('button','see',s);a.type='button';a.setAttribute('aria-expanded','false');a.onclick=function(){var b=n.querySelector('.full');if(b)b.remove();else box(n);a.setAttribute('aria-expanded',String(!b))};n.appendChild(a)}
 function pick(b){b.focus({preventScroll:true});b.select();b.scrollTop=0}

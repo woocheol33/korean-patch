@@ -69,6 +69,21 @@ class Text(unittest.TestCase):
         self.assertEqual(changed, [("2줄", "우리는 세 개의 회의를 가졌습니다.", "회의를 세 번 했습니다.")])
 
 
+class Sentences(unittest.TestCase):
+    """답을 먼저 적어 둔 문장으로 잰다. 찾은 수가 줄거나 헛짚음이 늘면 걸린다."""
+
+    def test_counts(self):
+        rows = [r.split("\t") for r in (ROOT / "tests/sentences.tsv").read_text(encoding="utf-8").splitlines()[1:]]
+        for group, found, wrong in [("처음", 74, 1), ("연습", 73, 2)]:
+            hit = [bool(check.check_text(s)) for g, k, s in rows if g == group and k != "멀쩡"]
+            false = [s for g, k, s in rows if g == group and k == "멀쩡" and check.check_text(s)]
+            self.assertGreaterEqual(sum(hit), found, group)
+            self.assertLessEqual(len(false), wrong, false)
+
+    def test_only_the_fixed_side(self):
+        self.assertEqual(check.check_text("하나가 존재하고 있어요 → 하나가 있네요"), [])
+
+
 class Subtitle(unittest.TestCase):
     def srt(self, body, end="00:00:03,000"):
         return f"1\n00:00:00,000 --> {end}\n{body}\n"
@@ -198,6 +213,16 @@ class Command(unittest.TestCase):
             self.assertEqual(self.run_it("--세롤").returncode, 2)
             self.assertEqual(self.run_it("--원본").returncode, 2)
             self.assertEqual(self.run_it("--help").returncode, 0)
+
+    def test_mixed_tone_is_only_a_note(self):
+        """대본은 말끝을 섞는 편이 자연스럽다. 알려만 주고 걸린 곳으로 세지 않는다."""
+        with tempfile.TemporaryDirectory() as d:
+            p = pathlib.Path(d) / "대본.md"
+            p.write_text("비가 와요.\n우산을 샀습니다.", encoding="utf-8")
+            r = self.run_it(str(p))
+            self.assertEqual(r.returncode, 0)
+            self.assertIn("읽어 볼 곳 0군데", r.stdout)
+            self.assertIn("참고. 말끝이 섞임", r.stdout)
 
     def test_original_report(self):
         with tempfile.TemporaryDirectory() as d:

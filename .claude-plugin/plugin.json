@@ -1,7 +1,7 @@
 {
   "name": "korean-patch",
-  "version": "1.0.0",
-  "description": "대본, 자막, SNS 글, 화면 문구를 처음부터 사람이 말하는 한국어로 쓰고, 이미 쓴 글은 뜻과 말맛을 지키며 고칩니다.",
+  "version": "1.0.1",
+  "description": "대본, 자막, SNS 글, 화면 문구를 처음부터 사람이 말하는 한국어로 쓰고, 이미 쓴 글은 뜻과 말맛을 지키며 고칩니다. 개인이 만든 비공식 도구입니다.",
   "author": {
     "name": "UCHAL",
     "url": "https://github.com/woocheol33"

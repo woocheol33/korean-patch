@@ -19,6 +19,18 @@ def why(out):
 
 
 class Text(unittest.TestCase):
+    def test_raised_looks_at_the_subject(self):
+        """같은 풀이말이라도 임자말이 물건이면 짚고, 사람이나 사람의 몸이면 넘어간다."""
+        for s in ["이 가방은 정말 가벼우세요.", "주차장은 건물 뒤에 있으십니다.", "배송은 내일 출발하십니다."]:
+            self.assertIn("높임", why(check.check_text(s)), s)
+        for s in ["할머니는 걸음이 빠르세요.", "선생님은 키가 크세요.", "손님은 창가 자리에 있으세요.", "이쪽으로 나오세요.", "배송 기간이 지나셨으면 전화 주세요."]:
+            self.assertNotIn("높임", why(check.check_text(s)), s)
+
+    def test_lookalikes_pass(self):
+        """고치면서 한 번씩 헛짚었던 말."""
+        for s in ["어제 있었던 일을 친구에게 이야기했습니다.", "여기저기 다녀 봤어요.", "내일 날씨가 궁금함.", "사진을 가지고 있는 분은 보내 주세요."]:
+            self.assertEqual(check.check_text(s), [], s)
+
     def test_clean_lines_pass(self):
         clean = """편의점에서 우산 사 본 적 있으시죠?
 회의를 세 번 했습니다.
@@ -74,7 +86,7 @@ class Sentences(unittest.TestCase):
 
     def test_counts(self):
         rows = [r.split("\t") for r in (ROOT / "tests/sentences.tsv").read_text(encoding="utf-8").splitlines()[1:]]
-        for group, found, wrong in [("처음", 74, 1), ("연습", 73, 2)]:
+        for group, found, wrong in [("마지막", 178, 0), ("처음", 111, 1), ("연습", 75, 1), ("연습2", 705, 0)]:
             hit = [bool(check.check_text(s)) for g, k, s in rows if g == group and k != "멀쩡"]
             false = [s for g, k, s in rows if g == group and k == "멀쩡" and check.check_text(s)]
             self.assertGreaterEqual(sum(hit), found, group)

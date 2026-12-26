@@ -38,7 +38,7 @@ section{padding-top:clamp(72px,10vw,120px)}
 .tab:first-child{margin-left:-15px}
 @media(max-width:380px){.tab{padding:0 10px;font-size:16px}.tab:first-child{margin-left:-10px}.tab[aria-pressed=true]::after{left:10px;right:10px}}
 /* 원고지 */
-.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 24px;margin-top:20px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 24px;margin-top:14px}
 .key{font-size:var(--s);display:flex;flex-wrap:wrap;gap:0 18px;padding:6px 0;font-weight:600}.key .red{color:var(--pen)}
 .paper{position:relative;margin-top:6px;padding:var(--gap) 0 0;border:2px solid var(--line);width:calc(var(--cell)*var(--n) + 4px);max-width:100%;overflow:hidden}
 .r{display:flex;border-block:1.5px solid var(--line);margin-bottom:var(--gap)}
@@ -55,11 +55,23 @@ section{padding-top:clamp(72px,10vw,120px)}
 /* 단추 */
 .do{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px;margin-top:14px}
 .go{display:inline-flex;align-items:center;justify-content:center;min-height:58px;min-width:178px;padding:0 30px;background:var(--pen);color:#fff;font-size:var(--l);font-weight:700;white-space:nowrap}.go:hover{background:#b51d13}.go:active{transform:translateY(1px)}
-.alt{padding:15px 0;font-weight:600}
-.qn{flex-basis:100%;margin-top:10px;text-wrap:pretty}
+.then{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:4px}
+.qn{text-wrap:pretty}.qn.on{order:-1;flex-basis:100%;margin-top:14px}
 .open{display:flex;width:max-content;min-height:48px;align-items:center;padding:0 18px;margin:0 0 10px;border:2px solid var(--ink);font-weight:700;text-decoration:none}
+/* 한 번만 넣기 */
+.once{margin-top:16px;border-top:2px solid var(--ink);padding-top:12px}.once h2{font:700 var(--l)/1.4 var(--bat);letter-spacing:-.02em}
+.once ol{list-style:none;counter-reset:n;margin:6px 0 0;padding:0;display:grid;gap:2px 28px}.once li{counter-increment:n;padding-left:1.35em;position:relative}.once li::before{content:counter(n);position:absolute;left:0;font-weight:700;color:var(--pen)}
+@media(min-width:860px){.once{display:flex;gap:8px 32px;align-items:baseline}.once h2{flex:none}.once ol{margin:0;display:flex;flex-wrap:wrap}}
+/* 내 글 붙여 보기 */
+.try{display:grid;gap:16px;margin-top:24px}.try textarea{display:block;width:100%;min-height:190px;border:1.5px solid #5f8f74;border-radius:0;padding:14px 16px;font:400 var(--m)/1.75 var(--sans);color:var(--ink);background:#fff;resize:vertical}
+.try .btns{display:flex;flex-wrap:wrap;gap:0 24px}.try .btns button{padding:12px 0;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.got{border:2px solid var(--line);padding:16px 20px 20px}.got h3{font:700 var(--l)/1.4 var(--bat)}
+.seen{margin-top:10px;font:400 var(--l)/2.1 var(--bat);white-space:pre-wrap;max-height:420px;overflow:auto}.seen u{text-decoration:underline wavy 2px var(--pen);text-underline-offset:6px;text-decoration-skip-ink:none}
+.why{list-style:none;margin:14px 0 0;padding:0}.why li{border-top:1.5px solid var(--line2);padding:10px 0}.why b{color:var(--pen)}
+.got .go{margin-top:12px;white-space:normal;padding:12px 24px;font-size:var(--m)}
+@media(min-width:860px){.try{grid-template-columns:1fr 1.15fr;gap:28px}.try textarea{min-height:300px}}
 .steps{margin:0;padding-left:1.5em}.steps li{margin-bottom:10px;padding-left:4px}.steps li::marker{font-weight:700;color:var(--pen)}.steps .open{margin:0}.hint{margin-top:4px;color:var(--sub)}.steps .see,.hint .see{display:inline-block;margin:-10px 0}
-.qn>.see:only-child{display:inline-block;color:var(--sub);font-weight:400}@media(max-width:759px){.qn>.see:only-child{display:block}}.see{display:block;padding:10px 0;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.qn>.see:only-child{color:var(--sub);font-weight:400}.see{display:block;padding:10px 0;font-weight:600;text-decoration:underline;text-underline-offset:4px}
 .blocked{margin:12px 0 0;font-weight:600}.full{display:block;width:100%;margin:12px 0 0;padding:12px;border:1.5px solid var(--ink);border-radius:0;font:400 var(--s)/1.6 var(--sans);color:var(--ink);background:#fff;resize:vertical}
 /* 시키는 말 */
 .asks{list-style:none;margin:28px 0 0;padding:0;border-top:2px solid var(--ink)}
@@ -80,7 +92,6 @@ section{padding-top:clamp(72px,10vw,120px)}
 .sw{display:none}
 @media(max-width:859px){.two{grid-template-columns:1fr;border-top:0;margin-top:0}.two>div{padding:20px 18px 26px}.two>div+div{border-left:0}.two[data-on="0"]>.on,.two[data-on="1"]>.off{display:none}.two h3{display:none}
 .sw{display:grid;grid-template-columns:1fr 1fr;margin-top:20px;border:2px solid var(--line)}.sw button{min-height:48px;text-align:center;font:700 var(--m)/1 var(--bat);color:var(--sub)}.sw button+button{border-left:2px solid var(--line)}.sw button[aria-pressed=true]{color:#fff;background:var(--ink)}.sw button+button[aria-pressed=true]{background:var(--pen)}}
-.vd{margin-top:18px;max-width:46em}.vd b{font:700 var(--xl)/1.5 var(--bat);letter-spacing:-.02em;display:block}
 /* 고친 글 */
 .ans{display:grid;gap:36px;margin-top:28px}
 .sheet{border:2px solid var(--line);padding:14px 22px 20px;font:400 clamp(19px,2vw,22px)/1 var(--bat)}
@@ -113,28 +124,37 @@ footer{margin-top:clamp(72px,10vw,120px);border-top:2px solid var(--line);paddin
 <header><b>한국어 패치</b><a href="https://github.com/woocheol33/korean-patch">깃허브</a></header>
 <main>
 <h1><span>Claude가 쓴 한국어,</span> <span>아직도 고쳐 쓰시나요?</span></h1>
-<p class="lead">Claude 대화 맨 앞에 붙이는 글쓰기 지침입니다. 대본, 자막, SNS 글, 안내문을 사람이 말하듯 쓰게 도와줍니다.</p>
-<div class="do"><button class="go" id="quick" type="button">바로 복사하기</button><a class="alt" href="#make">말투 고르고 복사하기</a><div class="qn" id="qn">복사해서 Claude 새 대화에 붙이고, 평소처럼 시키면 됩니다. </div></div>
-<div class="bar"><div class="tabs" role="group" aria-label="예문 고르기" id="tabs"></div><div class="key" aria-hidden="true"><span>검은 글씨는 패치 없이</span><span class="red">빨간 글씨는 패치를 붙이고</span></div></div>
+<p class="lead">Claude에 붙여 넣는 글쓰기 지침입니다. 대본, 자막, SNS 글, 안내문을 사람이 말하듯 쓰게 도와줍니다.</p>
+<div class="do"><button class="go" id="quick" type="button">바로 복사하기</button></div>
+<div class="once" id="once"><h2>프로젝트 지침에 한 번만 넣으면 끝</h2><ol><li>위 단추로 복사하고</li><li>Claude 프로젝트의 지침 칸에 붙이고</li><li>그 프로젝트에서 평소처럼 시키세요</li></ol></div>
+<div class="then"><a class="see" href="#make">말투 고르고 복사하기</a><div class="qn" id="qn"></div></div>
+<div class="bar"><div class="tabs" role="group" aria-label="예문 고르기" id="tabs"></div><div class="key" aria-hidden="true"><span>검은 글씨: 그냥 받은 답</span><span class="red">빨간 글씨: 패치를 붙이고 받은 답</span></div></div>
 <div id="stage"></div>
 <p class="after" id="after"></p>
 <p class="said" id="said"></p>
 
+<section id="check">
+<h2>내 글도 붙여 보세요</h2>
+<p>"보여집니다", "커피 나오셨습니다"처럼 어색한 말에 빨간 줄을 긋습니다. 붙여 넣은 글은 어디에도 보내지 않습니다.</p>
+<div class="try"><div><label class="vh" for="mine">검사할 글</label><textarea id="mine" spellcheck="false" autocomplete="off" maxlength="20000" placeholder="여기에 글을 붙여 넣으세요."></textarea><div class="btns"><button type="button" id="wipe">지우고 내 글 넣기</button><button type="button" id="again" hidden>예문 다시 보기</button></div></div>
+<div class="got"><h3 id="sum" aria-live="polite"></h3><div class="seen" id="seen"></div><ul class="why" id="why"></ul><button class="go" type="button" id="hand">이 글 고쳐 달라고 하기</button><div class="next" id="handed"></div></div></div>
+<p class="note">다 잡지는 못합니다. 영어를 옮긴 말투는 셋 가운데 하나를, 물건을 높인 말은 절반을 놓칩니다. 빨간 줄이 없어도 소리 내어 한 번 읽어 보세요.</p>
+</section>
+
 <section id="ask">
-<h2>붙였으면 이렇게 시키세요</h2>
-<p>패치를 먼저 보낸 대화에 쓰세요. 누르면 복사되고, 대괄호 안만 내 이야기로 바꾸면 됩니다.</p>
+<h2>넣었으면 이렇게 시키세요</h2>
+<p>누르면 복사되고, 대괄호 안만 내 이야기로 바꾸면 됩니다.</p>
 <ul class="asks" id="asks"></ul>
 </section>
 
 <section id="pair">
-<h2>같은 부탁, 두 가지 답</h2>
-<p>똑같이 부탁하고 처음 받은 답을 그대로 실었습니다. 진 것도 있습니다.</p>
+<h2>똑같이 시켰는데 이렇게 다릅니다</h2>
+<p>글마다 맨 처음 받은 답을 고르거나 고치지 않고 실었습니다.</p>
 <div class="tabs pt" role="group" aria-label="글 고르기" id="ptabs"></div>
 <div class="req"><b>부탁한 말</b><p id="req"></p><button class="see" id="reqmore" type="button">부탁한 말 다 보기</button></div>
-<div class="sw" role="group" aria-label="답 고르기" id="sw"><button type="button">패치 없이</button><button type="button">패치를 붙이고</button></div>
-<div class="two" id="two" data-on="1"><div class="off"><h3>패치 없이</h3><div class="txt" id="t0"></div></div><div class="on"><h3>패치를 붙이고</h3><div class="txt" id="t1"></div></div></div>
-<p class="vd" id="vd"></p>
-<a class="more" id="src" href="https://github.com/woocheol33/korean-patch/tree/main/docs">고른 까닭까지 보기</a>
+<div class="sw" role="group" aria-label="답 고르기" id="sw"><button type="button">그냥 받은 답</button><button type="button">패치를 붙인 답</button></div>
+<div class="two" id="two" data-on="1"><div class="off"><h3>그냥 받은 답</h3><div class="txt" id="t0"></div></div><div class="on"><h3>패치를 붙인 답</h3><div class="txt" id="t1"></div></div></div>
+<a class="more" id="src" href="https://github.com/woocheol33/korean-patch/blob/main/docs/시험결과.md">어떻게 시험했는지, 진 글은 무엇인지 보기</a>
 </section>
 
 <section>
@@ -142,14 +162,14 @@ footer{margin-top:clamp(72px,10vw,120px);border-top:2px solid var(--line);paddin
 <p>무엇을 바꿨는지 번호를 붙여 알려 줍니다. 마음에 안 드는 줄은 번호로 되돌리세요.</p>
 <div class="ans">
 <div class="sheet"><p>일요일 아침에 <del>눈을 뜨면 저는</del> <ins>눈 뜨면</ins> 제일 먼저 <del>냉장고를</del> <ins>냉장고부터</ins> 열어 봐요.</p><p>오늘 <del>냉장고 안에는</del> <ins>냉장고에는</ins> 계란 두 <del>알과</del> <ins>알이랑</ins> 정체를 알 수 없는 반찬통 <del>하나가 존재하고 있어요.</del> <ins>하나가 있네요.</ins></p><p>저 반찬통은 <del>열지 않을 거예요,</del> <ins>안 열 거예요.</ins> 우리는 서로의 사생활을 존중하는 사이거든요.</p><p>그래서 장을 보러 가기로 <del>결정을 가졌어요.</del> <ins>했어요.</ins></p></div>
-<div class="chg"><h3>함께 돌아온 목록</h3><ol><li>눈을 뜨면 저는 제일 먼저 냉장고를 → 눈 뜨면 제일 먼저 냉장고부터</li><li>하나가 존재하고 있어요 → 하나가 있네요</li><li>장을 보러 가기로 결정을 가졌어요 → 장을 보러 가기로 했어요</li></ol><p>그 밖에 말투를 조금 다듬고, 이야기가 바뀌는 곳에서 줄을 띄웠어요.</p><p class="back">"2번은 원래대로 해 줘"</p>
+<div class="chg"><h3>바뀐 곳</h3><ol><li>눈을 뜨면 저는 제일 먼저 냉장고를 → 눈 뜨면 제일 먼저 냉장고부터</li><li>하나가 존재하고 있어요 → 하나가 있네요</li><li>장을 보러 가기로 결정을 가졌어요 → 장을 보러 가기로 했어요</li></ol><p>그 밖에 말투를 조금 다듬고, 이야기가 바뀌는 곳에서 줄을 띄웠어요.</p><p class="back">"2번은 원래대로 해 줘"</p>
 <p class="said">실제로 받은 답의 일부입니다. 반찬통 농담은 글쓴이의 것이라 그대로 두었습니다. <a class="see" href="https://github.com/woocheol33/korean-patch/blob/main/examples/4_고치기_대본.md">전체 글 보기</a></p></div>
 </div>
 </section>
 
 <section id="make">
 <h2>내 말투를 고르세요</h2>
-<p>안 골라도 됩니다. 고르면 그 말투를 먼저 지킵니다.</p>
+<p>고르지 않아도 됩니다. 골라서 복사하면 그 말투를 가장 먼저 지킵니다.</p>
 <div class="make">
 <form id="f" onsubmit="return false">
 <fieldset><legend>말끝</legend><div class="opts" id="o-end"></div></fieldset>
@@ -179,10 +199,14 @@ footer{margin-top:clamp(72px,10vw,120px);border-top:2px solid var(--line);paddin
 <ul class="plain"><li><b>짧은 앱 문구는 패치 없이도 잘합니다.</b>대본, SNS 글, 번역처럼 이어지는 글에 써 보세요.</li><li><b>약관, 계약서, 논문에는 쓰지 마세요.</b>말하듯 바꿔 버립니다.</li><li><b>이미 찍은 영상의 자막은 맞춤법과 줄바꿈만 고칩니다.</b>들리는 말과 글자가 달라지면 안 되니까요.</li><li><b>고친 글이 늘 더 낫지는 않습니다.</b>바뀐 곳을 한번 훑어보고 쓰세요.</li></ul>
 </section>
 </main>
-<footer><a href="https://github.com/woocheol33/korean-patch">깃허브에서 전부 보기</a><a href="https://github.com/woocheol33/korean-patch/issues">어색한 문장 알려 주기</a><p>개인이 만든 비공식 도구입니다. Claude를 만든 Anthropic과는 관계가 없습니다.</p><p>글꼴은 고운바탕과 나눔손글씨 펜이고 둘 다 <a class="ln" href="https://github.com/woocheol33/korean-patch/tree/main/licenses">SIL 오픈 폰트 라이선스 1.1</a>입니다.</p><p>고른 말투는 이 화면 안에만 있고 어디에도 보내지 않습니다. 누구나 가져다 쓸 수 있습니다(MIT).</p></footer>
+<footer><a href="https://github.com/woocheol33/korean-patch">깃허브에서 전부 보기</a><a href="https://github.com/woocheol33/korean-patch/issues">어색한 문장 알려 주기</a><p>개인이 만든 비공식 도구입니다. Claude를 만든 Anthropic과는 관계가 없습니다.</p><p>글꼴은 고운바탕과 나눔손글씨 펜이고 둘 다 <a class="ln" href="https://github.com/woocheol33/korean-patch/tree/main/licenses">SIL 오픈 폰트 라이선스 1.1</a>입니다.</p><p>고른 말투와 붙여 넣은 글은 이 화면 안에만 있고 어디에도 보내지 않습니다. 누구나 가져다 쓸 수 있습니다(MIT).</p></footer>
 </div>
 <div class="vh" aria-live="polite" id="live"></div>
 <script type="text/plain" id="paste">/*PASTE*/</script>
+<script type="application/json" id="rules">/*RULES*/</script>
+<script>
+/*CHECK*/
+</script>
 <script type="application/json" id="pairs">/*PAIRS*/</script>
 <script>
 (function(){
@@ -214,7 +238,7 @@ EX.forEach(function(e,i){var b=el('button','tab',e.n);b.type='button';b.onclick=
 var rw=innerWidth;addEventListener('resize',function(){if(innerWidth!==rw){rw=innerWidth;draw(cur)}});
 (document.fonts&&document.fonts.load?Promise.all([document.fonts.load('400 40px KPBatang','가'),document.fonts.load('400 40px KPPen','가')]):Promise.resolve()).then(function(){draw(0)},function(){draw(0)});
 // 시키는 말. [ ] 안은 쓰는 사람이 채운다
-[['대본','[주제]로 1분짜리 영상 대본 써 줘. 보는 사람은 [누구]야. 자료: [있었던 일, 숫자]'],
+[['대본','[주제]로 1분짜리 영상 대본 써 줘. 장면마다 시간과 화면도 적어 줘. 보는 사람은 [누구]야. 자료: [있었던 일, 숫자]'],
 ['자막','이 영어 자막을 한국어 자막으로 만들어 줘. [누구] 인터뷰야. [자막 붙이기]'],
 ['인스타 글','우리 가게 인스타에 올릴 글 써 줘. 자료: [날짜, 시간, 가격]'],
 ['고객 안내문','손님에게 보낼 안내문 써 줘. 자료: [바뀌는 것, 날짜, 손님이 할 일]'],
@@ -223,20 +247,13 @@ var rw=innerWidth;addEventListener('resize',function(){if(innerWidth!==rw){rw=in
 ['쓴 글 고치기','이 글 자연스럽게 고쳐 줘. [글 붙이기]']].forEach(function(a){var li=el('li'),b=el('button'),q=el('span','q'),i=el('span','cp','복사');b.type='button';b.appendChild(el('b','',a[0]));
  a[1].split(/(\[[^\]]+\])/).forEach(function(s){if(s)q.appendChild(s[0]==='['?el('em','',s):document.createTextNode(s))});b.appendChild(q);b.appendChild(i);li.appendChild(b);$('asks').appendChild(li);tap(b,i,a[1])});
 // 같은 부탁, 두 가지 답
-var P=JSON.parse($('pairs').textContent),V={
-'대본':['열여섯 번 가운데 열 번 패치 쪽을 골랐습니다.','비슷한 부탁 두 가지를 두 번씩 쓰게 했고, 여기에는 그 가운데 맨 처음 받은 답을 실었습니다. 패치는 말할 글만 줍니다. 화면과 시간도 필요하면 "장면마다 시간과 화면도 적어 줘"라고 하세요.'],
-'자막':['열여섯 번 가운데 열세 번 패치 쪽을 골랐습니다.','비슷한 부탁 두 가지를 두 번씩 쓰게 했고, 여기에는 그 가운데 맨 처음 받은 답을 실었습니다.'],
-'인스타':['열여섯 번 가운데 열두 번 패치 쪽을 골랐습니다.','비슷한 부탁 두 가지를 두 번씩 쓰게 했고, 여기에는 그 가운데 맨 처음 받은 답을 실었습니다. 글 아래에 붙은 질문은 빼고 올리세요.'],
-'안내문':['열여섯 번 가운데 열세 번 패치 쪽을 골랐습니다.','비슷한 부탁 두 가지를 두 번씩 쓰게 했고, 여기에는 그 가운데 맨 처음 받은 답을 실었습니다.'],
-'X글':['여덟 번 가운데 두 번만 패치 쪽을 골랐습니다. 졌습니다.','핵심이 첫 줄에 바로 나오지 않았기 때문입니다. 위의 "시키는 말"처럼 한 줄을 더 적으니 4 대 4가 됐습니다.'],
-'카드뉴스':['여덟 번 가운데 두 번만 패치 쪽을 골랐습니다. 졌습니다.','번호와 확인 목록이 없었기 때문입니다. 위의 "시키는 말"처럼 한 줄을 더 적으니 7 대 1로 바뀌었습니다.']};
+var P=JSON.parse($('pairs').textContent);
 // 표는 Claude 화면에서처럼 표로 보여 준다. 기호째 두면 패치 없는 답이 실제보다 나빠 보인다
 function rich(n,s){n.textContent='';s.split(/((?:^\|.*\|[ ]*(?:\n|$))+)/m).forEach(function(part){if(part[0]!=='|'){words(n,part);return}var t=el('table');part.trim().split('\n').forEach(function(l,i){if(/^[|\s:-]+$/.test(l))return;var tr=el('tr');l.trim().slice(1,-1).split('|').forEach(function(x){var c=el(i?'td':'th');words(c,x.trim());tr.appendChild(c)});t.appendChild(tr)});n.appendChild(t)})}
 function words(n,s){s.replace(/^```\w*\n?|\n?```$/g,'').replace(/^---$/gm,'').replace(/\n{3,}/g,'\n\n').split(/(\*\*[^*\n]+\*\*|^#+ .+$)/m).forEach(function(x){if(!x)return;n.appendChild(/^\*\*.+\*\*$/.test(x)?el('b','',x.slice(2,-2)):/^#+ /.test(x)?el('b','',x.replace(/^#+ /,'').replace(/\*\*/g,'')):document.createTextNode(x))})}
 function pair(k){var x=P[k];$('req').textContent=x.q;$('req').className='cut';$('reqmore').hidden=$('req').scrollHeight<=$('req').clientHeight+2;$('reqmore').style.display=$('reqmore').hidden?'none':'';rich($('t0'),x.off);rich($('t1'),x.on);
- var v=V[x.n],d=$('vd');d.textContent='';d.appendChild(el('b','',v[0]));d.appendChild(document.createTextNode('어느 쪽인지 가리고 다른 Claude에게 그대로 쓸 글을 고르게 했습니다. '+v[1]));
- $('src').href='https://github.com/woocheol33/korean-patch/blob/main/docs/시험원문/'+x.src+'.md';[].forEach.call($('ptabs').children,function(b,i){b.setAttribute('aria-pressed',i===k)})}
-P.forEach(function(x,i){var b=el('button','tab',{'X글':'X 글','인스타':'인스타 글','안내문':'고객 안내문'}[x.n]||x.n);b.type='button';b.onclick=function(){pair(i)};$('ptabs').appendChild(b)});
+ [].forEach.call($('ptabs').children,function(b,i){b.setAttribute('aria-pressed',i===k)})}
+P.forEach(function(x,i){var b=el('button','tab',{'인스타':'인스타 글'}[x.n]||x.n);b.type='button';b.onclick=function(){pair(i)};$('ptabs').appendChild(b)});
 $('reqmore').onclick=function(){$('req').className='';this.style.display='none'};
 function side(k){$('two').setAttribute('data-on',k);[].forEach.call($('sw').children,function(b,i){b.setAttribute('aria-pressed',i===k)})}
 [].forEach.call($('sw').children,function(b,i){b.onclick=function(){side(i)}});side(1);pair(0);
@@ -252,21 +269,40 @@ function text(){var L=lines(),t=$('paste').textContent.trim();return L.length?t.
 window.KP_TEXT=text;
 function copy(t){function old(){var a=el('textarea');a.value=t;a.style.cssText='position:fixed;top:0;opacity:0';document.body.appendChild(a);a.select();var k=document.execCommand('copy');a.remove();return k?Promise.resolve():Promise.reject()}
  return navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t).catch(old):old()}
-function guide(n,ok){n.textContent='';n.kept=ok?text():'';if(!ok){n.textContent='복사한 글을 Claude 대화창에 붙여 넣으면 됩니다.';return}
- go(n);see(n,'복사한 내용 보기');$('live').textContent='복사했습니다. Claude 대화창에 붙여 넣으세요.'}
-function go(n){var o=el('ol','steps'),a=el('a','open','Claude 새 대화 열기'),x=el('li'),y=el('li'),z=el('li'),s=el('a','see','시킬 말 고르기'),f=el('button','see','파일로 받기');a.href='https://claude.ai/new';a.target='_blank';a.rel='noopener noreferrer';
- x.appendChild(a);y.appendChild(document.createTextNode('붙여 넣고 그대로 보내세요. 글이 길어서 첨부 파일처럼 보일 수 있습니다.'));z.appendChild(document.createTextNode('"준비됐습니다"라는 답이 오면 평소처럼 시키세요. '));s.href='#ask';z.appendChild(s);[x,y,z].forEach(function(i){o.appendChild(i)});n.appendChild(o);
- var h=el('p','hint','다른 답이 오면 파일로 받아 대화에 첨부해 보세요. ');f.type='button';f.onclick=function(){var u=URL.createObjectURL(new Blob([n.kept||text()],{type:'text/plain;charset=utf-8'})),d=el('a');d.href=u;d.download='한국어패치.txt';document.body.appendChild(d);d.click();d.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000)};h.appendChild(f);n.appendChild(h);n.appendChild(el('p','hint','프로젝트의 지침 칸에 넣어 두면 매번 붙이지 않아도 됩니다.'))}
+function guide(n,ok){n.textContent='';n.kept=ok?text():'';if(!ok){n.textContent='복사한 글을 Claude 프로젝트의 지침 칸에 붙여 넣으면 됩니다.';return}
+ go(n);see(n,'복사한 내용 보기');$('live').textContent='복사했습니다. Claude 프로젝트의 지침 칸에 붙여 넣으세요.'}
+function go(n){var o=el('ol','steps');
+ [[link('Claude 프로젝트 열기','https://claude.ai/projects'),' 프로젝트가 없으면 하나 만드세요.'],['프로젝트의 지침 칸에 붙여 넣고 저장하세요.'],['그 프로젝트에서 새 대화를 열고 평소처럼 시키세요. ',ask()]].forEach(function(a){var x=el('li');a.forEach(function(y){x.appendChild(typeof y==='string'?document.createTextNode(y):y)});o.appendChild(x)});n.appendChild(o);
+ var h=el('p','hint','한 번만 써 보려면 '),l=el('a','see','새 대화');l.href='https://claude.ai/new';l.target='_blank';l.rel='noopener noreferrer';h.appendChild(l);h.appendChild(document.createTextNode('에 붙여 넣고 보내세요. 글이 길어서 첨부 파일처럼 보일 수 있습니다. 잘 안 붙으면 '));
+ var f=el('button','see','파일로 받아');f.type='button';f.onclick=function(){var u=URL.createObjectURL(new Blob([n.kept||text()],{type:'text/plain;charset=utf-8'})),d=el('a');d.href=u;d.download='한국어패치.txt';document.body.appendChild(d);d.click();d.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000)};h.appendChild(f);h.appendChild(document.createTextNode(' 첨부하세요.'));n.appendChild(h)}
+function link(t,u){var a=el('a','open',t);a.href=u;a.target='_blank';a.rel='noopener noreferrer';return a}
+function ask(){var s=el('a','see','시킬 말 고르기');s.href='#ask';return s}
 function box(n){var b=el('textarea','full');b.readOnly=true;b.rows=9;b.value=n.kept||text();b.setAttribute('aria-label','복사할 글 전체');n.appendChild(b);return b}
 function see(n,s){var a=el('button','see',s);a.type='button';a.setAttribute('aria-expanded','false');a.onclick=function(){var b=n.querySelector('.full');if(b)b.remove();else box(n);a.setAttribute('aria-expanded',String(!b))};n.appendChild(a)}
 function pick(b){b.focus({preventScroll:true});b.select();b.scrollTop=0}
 function fail(n){n.kept=text();n.textContent='자동 복사가 막혔습니다. 아래 글을 모두 골라 두었으니 복사해 주세요. 휴대폰은 파란 부분을 길게 누르고, 윈도우는 Ctrl+C, 맥은 ⌘C를 누르면 됩니다.';var b=box(n);b.onclick=function(){pick(b)};b.style.marginBottom='12px';go(n);$('live').textContent='자동 복사가 막혔습니다. 골라 둔 글을 복사해 주세요.';pick(b)}
 
-function first(){var q=$('qn');q.kept='';q.textContent='복사해서 Claude 새 대화에 붙이고, 평소처럼 시키면 됩니다. ';see(q,'붙일 글 먼저 보기 (7,800자쯤)')}first();
-$('quick').onclick=function(){var q=$('qn');copy(text()).then(function(){$('quick').textContent='복사했습니다';guide(q,1);setTimeout(function(){$('quick').textContent='바로 복사하기'},2500)},function(){fail(q)})};
+function first(){var q=$('qn');q.className='qn';$('once').style.display='';q.kept='';q.textContent='';see(q,'뭘 붙이는지 먼저 보기')}first();
+$('quick').onclick=function(){var q=$('qn');q.className='qn on';$('once').style.display='none';copy(text()).then(function(){$('quick').textContent='복사했습니다';guide(q,1);setTimeout(function(){$('quick').textContent='바로 복사하기'},2500)},function(){fail(q)})};
 $('f').addEventListener('input',function(){show();first()});show();
 $('copy').onclick=function(){copy(text()).then(function(){$('copy').textContent='복사했습니다';guide($('next'),1);setTimeout(function(){$('copy').textContent='전부 복사하기'},2500)},function(){fail($('next'))})};
 function tap(b,i,x){var o;b.onclick=function(){copy(x).then(function(){i.textContent='복사했습니다';$('live').textContent='복사했습니다';setTimeout(function(){i.textContent='복사'},1800)},function(){if(!o){o=el('textarea','full');o.readOnly=true;o.rows=3;o.value=x;o.setAttribute('aria-label','복사할 글');o.onclick=function(){pick(o)};b.after(o);o.before(el('p','blocked','자동 복사가 막혔습니다. 골라 둔 글을 직접 복사해 주세요.'))}$('live').textContent='자동 복사가 막혔습니다. 골라 둔 글을 복사해 주세요.';pick(o)})}}
+// 내 글 붙여 보기. 규칙은 검사기(check.py)와 같다
+var WHY={'영어를 옮긴 말일 수 있음':'영어를 그대로 옮긴 말 같습니다. 사람을 주어로 놓고 동사로 다시 말해 보세요.','겹친 피동':'피동이 두 번 겹쳤습니다. "보여집니다"는 "보입니다"로 충분합니다.','물건을 높임':'높이는 것은 사람입니다. 물건과 일은 높이지 않습니다.','맞춤법':'맞춤법이 틀린 것 같습니다.','딱딱한 말':'서류에서 쓰는 말입니다. 얼굴을 보고 말한다면 어떻게 할지 떠올려 보세요.','버릇처럼 나오는 말':'AI가 버릇처럼 쓰는 말입니다. 빼도 뜻이 통하는지 보세요.','무엇을 가리키는지 확인':'무엇인지 이름으로 불러 주세요.','긴 줄표':'긴 줄표는 쉼표나 마침표로 바꿔 보세요.','설명하다 말고 끊김':'문장을 끝맺어 주세요.','한숨에 읽기 김':'한숨에 읽기에는 깁니다. 둘로 나눠 보세요.'},
+DEMO='고객님, 주문하신 케이크는 품절되셨습니다.\n상자는 재활용이 가능한 것으로 보여집니다.\n저희는 어제 새 메뉴에 대한 회의를 가졌습니다.\n몇일 뒤에 가게에 꼭 들려 주세요.',KC=null,
+OK=[[/몇일/,'며칠'],[/금새/,'금세'],[/오랫만/,'오랜만'],[/어떻해/,'어떡해'],[/할께/,'할게'],[/되요/,'돼요'],[/뵈요/,'봬요'],[/역활/,'역할'],[/설겆이/,'설거지'],[/희안/,'희한'],[/왠만/,'웬만'],[/웬지/,'왠지'],[/들려/,'들러'],[/들렸/,'들렀']];
+function why(h){if(h[0]==='맞춤법')for(var i=0;i<OK.length;i++)if(OK[i][0].test(h[2]))return '"'+OK[i][1]+'"'+(/[가-힣]$/.test(OK[i][1])&&(OK[i][1].charCodeAt(OK[i][1].length-1)-44032)%28?'이':'가')+' 맞습니다.';return WHY[h[0]]||h[0]}
+try{KC=koreanCheck(JSON.parse($('rules').textContent))}catch(e){}
+function look(){var v=$('mine').value,S=$('seen'),W=$('why');S.textContent='';W.textContent='';$('handed').textContent='';$('hand').hidden=!v.trim();$('hand').style.display=v.trim()?'':'none';$('again').hidden=v===DEMO;$('wipe').hidden=!v;
+ if(!KC){$('sum').textContent='이 브라우저에서는 검사 칸이 돌지 않습니다. 브라우저를 새 판으로 올려 주세요.';return}
+ if(!v.trim()){$('sum').textContent='글을 붙이면 여기에 빨간 줄이 보입니다.';return}
+ var n=0;KC.text(v).forEach(function(line,i){if(i)S.appendChild(document.createTextNode('\n'));line.forEach(function(p){var at=[];p.hits.sort(function(a,b){return p.s.indexOf(a[2])-p.s.indexOf(b[2])}).forEach(function(h){n++;var k=h[2]?p.s.indexOf(h[2]):-1;var w=h[2];if(k>=0){var e=k+w.length;while(e<p.s.length&&/[가-힣]/.test(p.s[e]))e++;w=p.s.slice(k,e);at.push([k,e])}
+   var li=el('li');if(w)li.appendChild(el('b','',w));li.appendChild(document.createTextNode((w?' ':'')+why(h)));if(n<=30)W.appendChild(li)});
+  at.sort(function(a,b){return a[0]-b[0]});var c=0;at.forEach(function(a){if(a[1]<=c)return;var s=Math.max(a[0],c);S.appendChild(document.createTextNode(p.s.slice(c,s)));S.appendChild(el('u','',p.s.slice(s,a[1])));c=a[1]});S.appendChild(document.createTextNode(p.s.slice(c)))})});
+ $('sum').textContent=n?'다시 볼 곳 '+n+'군데':'걸린 곳이 없습니다'}
+var wait;$('mine').addEventListener('input',function(){clearTimeout(wait);wait=setTimeout(look,180)});
+$('wipe').onclick=function(){$('mine').value='';look();$('mine').focus()};$('again').onclick=function(){$('mine').value=DEMO;look()};$('mine').value=DEMO;look();
+$('hand').onclick=function(){var n=$('handed');n.kept=text()+'\n\n---\n\n이 글 자연스럽게 고쳐 줘.\n\n'+$('mine').value.trim();copy(n.kept).then(function(){n.textContent='';var a=link('Claude 새 대화 열기','https://claude.ai/new');n.appendChild(a);n.appendChild(document.createTextNode('패치와 내 글을 함께 복사했습니다. 새 대화에 붙여 넣고 보내세요.'));$('live').textContent='복사했습니다. Claude 새 대화에 붙여 넣으세요.'},function(){n.textContent='자동 복사가 막혔습니다. 아래 글을 직접 복사해 주세요.';pick(box(n))})};
 ['claude plugin marketplace add woocheol33/korean-patch','claude plugin install korean-patch@uchal-korean-patch'].forEach(function(x){var b=el('button','cmd'),i=el('span','cp','복사');b.type='button';b.appendChild(el('code','',x));b.appendChild(i);$('cmds').appendChild(b);tap(b,i,x)});
 })();
 </script>

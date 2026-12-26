@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """붙여넣기.md를 넣어 docs/index.html을 만든다. 쓰는 법: python3 tools/build.py (--check 는 최신인지 확인만)
 글꼴을 다시 담을 때만 fonttools와 brotli가 필요하다: python3 tools/build.py --fonts 글꼴폴더"""
-import base64, json, pathlib, re, sys
+import base64, importlib.util, json, pathlib, re, sys
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 PAGE, FONTS, OUT = ROOT / "tools/page.html", ROOT / "tools/fonts.css", ROOT / "docs/index.html"
 
-KINDS = ["직무별/대본", "직무별/자막", "직무별/인스타", "직무별/안내문", "다섯가지/X글", "다섯가지/카드뉴스"]
+KINDS = ["직무별/안내문", "직무별/인스타", "직무별/대본"]
 
 
 def pairs():
@@ -15,6 +15,19 @@ def pairs():
         t = (ROOT / f"docs/시험원문/{n}.md").read_text(encoding="utf-8")
         q, on, off = re.findall(r"`{5}text\n(.*?)\n`{5}", t, re.S)[:3]
         out.append({"n": n.split("/")[1], "src": n, "q": q, "on": on, "off": off})
+    return json.dumps(out, ensure_ascii=False).replace("</", "<\\/")
+
+
+def rules():
+    """화면의 "내 글 붙여 보기" 칸이 쓰는 규칙. 검사기에서 그대로 꺼내므로 따로 고치지 않는다."""
+    keep, sys.dont_write_bytecode = sys.dont_write_bytecode, True
+    spec = importlib.util.spec_from_file_location("check", ROOT / "skills/korean-patch/scripts/check.py")
+    c = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(c)
+    sys.dont_write_bytecode = keep
+    js = lambda rx: rx.pattern.replace(r"\W", "[^가-힣ㄱ-ㅎㅏ-ㅣA-Za-z0-9_]")  # 자바스크립트의 \W에는 한글이 들어간다
+    out = {"STYLE": [[n, js(rx)] for n, rx in c.STYLE], "ENDINGS": "".join(c.ENDINGS)}
+    out.update({k: js(getattr(c, k)) for k in ("HER", "OWN", "RAISED", "PLACED", "BESIDE", "COPULA")})
     return json.dumps(out, ensure_ascii=False).replace("</", "<\\/")
 
 
@@ -44,7 +57,7 @@ def make():
     paste = (ROOT / "붙여넣기.md").read_text(encoding="utf-8").strip()
     if "</script" in paste.lower():
         raise SystemExit("붙여넣기.md 안에 닫는 태그가 있습니다.")
-    return PAGE.read_text(encoding="utf-8").replace("/*FONTS*/", FONTS.read_text(encoding="utf-8").rstrip(), 1).replace("/*PASTE*/", paste, 1).replace("/*PAIRS*/", pairs(), 1)
+    return PAGE.read_text(encoding="utf-8").replace("/*FONTS*/", FONTS.read_text(encoding="utf-8").rstrip(), 1).replace("/*PASTE*/", paste, 1).replace("/*PAIRS*/", pairs(), 1).replace("/*RULES*/", rules(), 1).replace("/*CHECK*/", (ROOT / "tools/check.js").read_text(encoding="utf-8").strip(), 1)
 
 
 if __name__ == "__main__":
